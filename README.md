@@ -20,6 +20,20 @@ DotNet Bundle Studio is a desktop utility for inspecting and modifying supported
 
 It is designed for developers, software analysts and researchers who need a convenient local workflow for applications they own or are authorized to inspect and modify.
 
+## Screenshots
+
+### Overview
+
+![DotNet Bundle Studio overview](docs/screenshots/overview.webp)
+
+### Decompiler — Assembly Explorer
+
+![DotNet Bundle Studio decompiler and Assembly Explorer](docs/screenshots/decompiler.webp)
+
+### Repack
+
+![DotNet Bundle Studio reconstruction settings](docs/screenshots/repack.webp)
+
 ## Key features
 
 | Feature | Description |
