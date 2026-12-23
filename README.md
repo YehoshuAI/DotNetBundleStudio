@@ -81,7 +81,6 @@ The publish profile bundles managed and native dependencies, disables trimming a
 
 Visit the [Releases page](https://github.com/YehoshuAI/DotNetBundleStudio/releases) for published downloads.
 
-The v1.0.4 source project has passed portable engine and simulated UI regression tests. The Windows binary must pass the native build and smoke test before publication.
 
 ## Frequently asked questions
 
