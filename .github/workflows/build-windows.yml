@@ -18,15 +18,23 @@ jobs:
     runs-on: windows-2025
     timeout-minutes: 20
     steps:
-      - name: Checkout
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-        with:
-          persist-credentials: false
-          ref: refs/heads/main
+      - name: Checkout exact source commit
+        shell: pwsh
+        run: |
+          $format = if ($env:GITHUB_SHA.Length -eq 64) { 'sha256' } else { 'sha1' }
+          git init "--object-format=$format" .
+          if ($LASTEXITCODE -ne 0) { throw 'git init failed' }
+          git remote add origin "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY"
+          git fetch --no-tags --depth=1 origin $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { throw 'git fetch failed' }
+          git checkout --detach FETCH_HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'git checkout failed' }
       - name: Verify checked out source
         shell: pwsh
         run: |
-          git rev-parse HEAD
+          $actual = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $actual -ne $env:GITHUB_SHA) { throw 'Commit verification failed' }
+          Write-Host "Building commit: $actual"
           if (!(Test-Path -LiteralPath 'DotNetBundleStudio.csproj') -or !(Test-Path -LiteralPath 'UI/guardian/manifestation.yai')) { throw 'Source checkout incomplete.' }
       - name: Set up .NET 10
         uses: actions/setup-dotnet@d4c94342e560b34958eacfc5d055d21461ed1c5d # v5.0.0
