@@ -22,6 +22,12 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+          ref: refs/heads/main
+      - name: Verify checked out source
+        shell: pwsh
+        run: |
+          git rev-parse HEAD
+          if (!(Test-Path -LiteralPath 'DotNetBundleStudio.csproj') -or !(Test-Path -LiteralPath 'UI/guardian/manifestation.yai')) { throw 'Source checkout incomplete.' }
       - name: Set up .NET 10
         uses: actions/setup-dotnet@d4c94342e560b34958eacfc5d055d21461ed1c5d # v5.0.0
         with:
