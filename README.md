@@ -65,13 +65,23 @@ Standalone bundle extractors such as sfextract focus on accessing embedded files
 
 - Windows x64.
 - Microsoft Edge WebView2 Runtime.
-- .NET 10 Desktop Runtime if using a framework-dependent distribution.
+- The self-contained Windows x64 build includes the .NET 10 runtime; no separate .NET installation is needed to start it. Some C# editing operations still require compatible target-framework reference packs.
+
+## Build from source
+
+Install the .NET 10 SDK and the WebView2 Runtime on Windows. From the repository root, run:
+
+```powershell
+.\Publish-Windows-x64.ps1
+```
+
+The publish profile bundles managed and native dependencies, disables trimming and Native AOT, and enables self-extraction for compatibility with file-based assembly inspection. The script refuses loose DLLs or unexpected binary output and produces a SHA-256 checksum. The WebView2 browser Runtime is still an external prerequisite. See [THIRD-PARTY.md](THIRD-PARTY.md) for notices. No separate open-source license has been granted; dependency licenses remain applicable.
 
 ## Downloads and release status
 
 Visit the [Releases page](https://github.com/YehoshuAI/DotNetBundleStudio/releases) for published downloads.
 
-The v1.0.4 source project has passed portable engine and simulated UI regression tests. A public Windows binary is pending build and native Windows verification. This repository currently hosts public documentation; the application source code has not been published here.
+The v1.0.4 source project has passed portable engine and simulated UI regression tests. The Windows binary must pass the native build and smoke test before publication.
 
 ## Frequently asked questions
 

@@ -1,0 +1,32 @@
+# Visual Studio, .NET SDK build outputs
+.vs/
+**/bin/
+**/obj/
+**/publish/
+artifacts/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.pdb
+*.nupkg
+*.snupkg
+# Local workspace, logs and app data
+Bundle-*/
+workspace.json
+*.log
+crash.log
+TestResults/
+BundleLab/
+GuardianTools/
+# Credentials and keys
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.pem
+*.key
+*.snk
+secrets.json
+**/NuGet.Config.local

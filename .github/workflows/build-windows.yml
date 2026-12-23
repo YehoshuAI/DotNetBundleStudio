@@ -1,0 +1,28 @@
+name: Build Windows x64 portable
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@d4c94342e560b34958eacfc5d055d21461ed1c5d # v5.0.0
+        with:
+          dotnet-version: 10.0.x
+      - name: Publish single executable
+        shell: pwsh
+        run: ./Publish-Windows-x64.ps1
+      - name: Upload candidate, checksum, and notices
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: DotNetBundleStudio-windows-x64-candidate
+          path: artifacts/win-x64/
+          if-no-files-found: error
+          retention-days: 14

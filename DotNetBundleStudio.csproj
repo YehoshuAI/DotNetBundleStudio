@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <DefaultItemExcludes>$(DefaultItemExcludes);BundleLab/**</DefaultItemExcludes>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Version>1.0.4</Version>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.0.0" />
+    <PackageReference Include="dnlib" Version="4.5.0" />
+    <PackageReference Include="ICSharpCode.Decompiler" Version="9.1.0.7988" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4402.50" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="UI\**\*" Exclude="UI\monaco\**\*;UI\guardian\manifestation.yai" />
+    <EmbeddedResource Include="UI\guardian\manifestation.yai" LogicalName="DotNetBundleStudio.UI.guardian.manifestation.yai" />
+    <EmbeddedResource Include="UI\monaco\**\*">
+      <LogicalName>$([System.String]::Copy('UI/monaco/%(RecursiveDir)%(Filename)%(Extension)').Replace('\', '/'))</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Services\" />
+    <Folder Include="Models\" />
+    <Folder Include="Bridge\" />
+    <Folder Include="UI\assets\fonts\" />
+    <Folder Include="UI\assets\icons\" />
+    <Folder Include="UI\js\" />
+    <Folder Include="UI\css\" />
+  </ItemGroup>
+
+  <!-- WebView2's NuGet targets add both WinForms and WPF references.
+       Remove only WPF before ResolveAssemblyReference; keep Core, WinForms and native loader. -->
+  <Target Name="RemoveUnusedWebView2Wpf" BeforeTargets="ResolveAssemblyReferences" Condition="'$(UseWindowsForms)' == 'true' And '$(UseWPF)' != 'true'">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Reference.Filename)' == 'Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
+</Project>
